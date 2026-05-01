@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Exact Trig Ratios – Multiple Choice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+  padding: 0;
+}
+.card {
+  max-width: 620px;
+  margin: 40px auto;
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+h1 { text-align: center; }
+.score { text-align: center; font-weight: bold; }
+.question { margin: 20px 0; font-size: 1.1em; }
+.options {
+  display: grid;
+  gap: 10px;
+}
+button {
+  padding: 12px;
+  font-size: 1em;
+  border-radius: 8px;
+  border: none;
+  background: #e2e8f0;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #cbd5e1; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+.feedback {
+  margin-top: 14px;
+  text-align: center;
+  font-weight: bold;
+}
+.footer {
+  text-align: center;
+  font-size: 0.85em;
+  color: #555;
+  margin-top: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>Exact Trig from Given Ratio</h1>
+
+<div class="score" id="scoreDisplay"></div>
+
+<div class="question" id="questionText"></div>
+
+<div class="options" id="options"></div>
+
+<div class="feedback" id="feedback"></div>
+
+<div class="footer">
+One attempt only • Exact values • No calculators
+</div>
+</div>
+
+<script>
+const MAX_SCORE = 10;
+
+const questions = [
+  {
+    given: "sin θ = 1/3",
+    range: "π/2 < θ < π",
+    ask: "cos θ",
+    correct: "-2√2/3",
+    options: ["-2√2/3", "2√2/3", "-√2/3", "√2/3"]
+  },
+  {
+    given: "cos θ = 1/5",
+    range: "3π/2 < θ < 2π",
+    ask: "sin θ",
+    correct: "-2√6/5",
+    options: ["-2√6/5", "2√6/5", "-√6/5", "√6/5"]
+  },
+  {
+    given: "sin θ = -1/√3",
+    range: "π < θ < 3π/2",
+    ask: "cos θ",
+    correct: "-√2/√3",
+    options: ["-√2/√3", "√2/√3", "-1/√3", "1/√3"]
+  },
+  {
+    given: "cos θ = -3/4",
+    range: "π/2 < θ < π",
+    ask: "sin θ",
+    correct: "√7/4",
+    options: ["√7/4", "-√7/4", "√5/4", "-√5/4"]
+  },
+  {
+    given: "tan θ = 2/3",
+    range: "0 < θ < π/2",
+    ask: "sin θ",
+    correct: "2/√13",
+    options: ["2/√13", "-2/√13", "3/√13", "-3/√13"]
+  },
+  {
+    given: "tan θ = √5/3",
+    range: "π < θ < 3π/2",
+    ask: "cos θ",
+    correct: "-3/√14",
+    options: ["-3/√14", "3/√14", "-√5/√14", "√5/√14"]
+  }
+];
+
+let score = 0;
+let current;
+let active = true;
+
+function shuffle(arr) {
+  return arr.sort(() => Math.random() - 0.5);
+}
+
+function loadQuestion() {
+  active = true;
+  current = questions[Math.floor(Math.random() * questions.length)];
+
+  document.getElementById("scoreDisplay").textContent =
+    `Score: ${score} / ${MAX_SCORE}`;
+
+  document.getElementById("feedback").textContent = "";
+
+  document.getElementById("questionText").innerHTML =
+    `<strong>If</strong> ${current.given}<br>
+     <strong>and</strong> ${current.range}<br><br>
+     <strong>Find</strong> ${current.ask}`;
+
+  const optionsDiv = document.getElementById("options");
+  optionsDiv.innerHTML = "";
+
+  shuffle([...current.options]).forEach(opt => {
+    const btn = document.createElement("button");
+    btn.textContent = opt;
+    btn.onclick = () => checkAnswer(opt === current.correct);
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(isCorrect) {
+  if (!active) return;
+  active = false;
+
+  document.querySelectorAll("button").forEach(b => b.disabled = true);
+
+  if (isCorrect) {
+    score++;
+    document.getElementById("feedback").textContent = "✅ Correct!";
+  } else {
+    document.getElementById("feedback").textContent =
+      `❌ Incorrect. Correct answer: ${current.correct}`;
+  }
+
+  if (score >= MAX_SCORE) {
+    document.getElementById("feedback").textContent += " 🎉 Target reached!";
+    return;
+  }
+
+  setTimeout(loadQuestion, 2000);
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
+``
